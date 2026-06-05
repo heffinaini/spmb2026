@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB Online | SMA Negeri 1 Merapi Timur</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        }
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between text-slate-800">
+
+    <header class="w-full bg-white/10 backdrop-blur-md border-b border-white/10 py-4 px-6 text-white text-center shadow-md">
+        <div class="container mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-amber-500 text-blue-900 p-2.5 rounded-full font-bold shadow-lg">
+                    <i class="fa-solid fa-graduation-cap text-xl"></i>
+                </div>
+                <div class="text-left">
+                    <h1 class="font-extrabold text-lg tracking-wide uppercase">SMA Negeri 1 Merapi Timur</h1>
+                    <p class="text-xs text-slate-300">Sistem Penerimaan Murid Baru (SPMB) TA 2026/2027</p>
+                </div>
+            </div>
+            <div class="text-xs bg-emerald-500/20 text-emerald-300 px-3 py-1.5 rounded-full border border-emerald-500/30 flex items-center gap-1.5 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sistem Pengumuman Aktif
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 my-8 flex-grow flex items-center justify-center">
+        
+        <div class="w-full max-w-2xl glassmorphism rounded-2xl overflow-hidden shadow-2xl transition-all duration-500 p-6 md:p-8">
+            
+            <div id="loginSection" class="space-y-6">
+                <div class="text-center space-y-2">
+                    <h2 class="text-2xl font-bold text-blue-900 tracking-tight">Cek Status Kelulusan Anda</h2>
+                    <p class="text-sm text-slate-500">Silakan masukkan data pendaftaran sesuai dengan kartu ujian/bukti pendaftaran Anda.</p>
+                </div>
+
+                <div id="errorMessage" class="hidden bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-3 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span id="errorText">Nama atau nomor pendaftaran tidak ditemukan. Silakan periksa kembali data Anda.</span>
+                </div>
+
+                <form id="spmbForm" onsubmit="handleLogin(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Nomor Pendaftaran</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-id-card"></i>
+                            </span>
+                            <input type="text" id="noPendaftaran" required placeholder="Contoh: SPMB001" 
+                                class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-slate-700 font-medium uppercase placeholder:normal-case">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-2">Nama Lengkap Siswa</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="namaSiswa" required placeholder="Masukkan nama lengkap Anda" 
+                                class="w-full pl-10 pr-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-slate-700 font-medium uppercase placeholder:normal-case">
+                        </div>
+                    </div>
+
+                    <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2 cursor-pointer text-md">
+                        <i class="fa-solid fa-magnifying-glass"></i> Lihat Hasil Pengumuman
+                    </button>
+                </form>
+            </div>
+
+            <div id="resultSection" class="hidden space-y-6">
+                <div class="text-center pb-4 border-b border-slate-100">
+                    <h2 class="text-xl font-bold text-slate-800">Hasil Seleksi Penerimaan Siswa Baru</h2>
+                    <p class="text-sm text-slate-500">SMA Negeri 1 Merapi Timur TA 2026/2027</p>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center space-y-2">
+                    <div class="inline-flex items-center justify-center w-14 h-14 bg-emerald-500 text-white rounded-full text-2xl shadow-md mb-1 animate-bounce">
+                        <i class="fa-solid fa-check-double"></i>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-emerald-600 uppercase tracking-wide">Selamat! Anda Dinyatakan LULUS</h3>
+                    <p class="text-xs text-emerald-700 font-medium">Sistem memverifikasi bahwa Anda diterima sebagai calon siswa baru.</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest border-b pb-1">Biodata Calon Siswa</h4>
+                    <div class="grid grid-cols-3 gap-y-2 text-sm">
+                        <div class="text-slate-500">No. Pendaftaran</div>
+                        <div class="col-span-2 font-bold text-blue-900" id="resNo"></div>
+                        
+                        <div class="text-slate-500">Nama Lengkap</div>
+                        <div class="col-span-2 font-bold text-slate-800 uppercase" id="resNama"></div>
+                        
+                        <div class="text-slate-500">Jenis Kelamin</div>
+                        <div class="col-span-2 font-medium text-slate-700" id="resJK"></div>
+                        
+                        <div class="text-slate-500">Asal Sekolah</div>
+                        <div class="col-span-2 font-medium text-slate-700" id="resAsal"></div>
+                        
+                        <div class="text-slate-500">Jalur Registrasi</div>
+                        <div class="col-span-2 inline-block"><span class="bg-blue-100 text-blue-800 px-2 py-0.5 rounded text-xs font-semibold uppercase" id="resJalur"></span></div>
+                    </div>
+                </div>
+
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-4">
+                    <div class="flex items-center gap-2 text-amber-800 font-bold border-b border-amber-200 pb-2 text-sm">
+                        <i class="fa-solid fa-circle-info text-md"></i>
+                        <h4>INFORMASI PENTING DAFTAR ULANG</h4>
+                    </div>
+                    
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <div>
+                            <span class="block font-bold text-slate-800"><i class="fa-regular fa-calendar-days text-blue-700 mr-1.5"></i> Waktu Pelaksanaan:</span>
+                            <p class="pl-5 text-slate-600 font-medium">8 - 12 Juni 2026 pukul 08.00 - 12.00 WIB.</p>
+                        </div>
+                        
+                        <div class="space-y-1.5">
+                            <span class="block font-bold text-slate-800"><i class="fa-solid fa-list-check text-blue-700 mr-1.5"></i> Berkas Persyaratan:</span>
+                            <ol class="list-decimal pl-9 space-y-1 text-slate-600 font-medium">
+                                <li>Membawa Nomor Pendaftaran asli.</li>
+                                <li>Menampilkan hasil cetak (print-out) bukti lulus SPMB ini.</li>
+                                <li>Mengisi Formulir Murid Baru yang disediakan panitia.</li>
+                                <li>
+                                    Menyiapkan 1 buah Map Kertas Biola & 1 buah Map Plastik Jepit dengan ketentuan warna:
+                                    <span class="block mt-0.5 font-bold text-slate-700 bg-white inline-block px-1.5 py-0.5 rounded border border-slate-200" id="resMap"></span>
+                                </li>
+                                <li>Pas foto berwarna ukuran 3x4 sebanyak 2 lembar (untuk ditempel di formulir dan surat pernyataan).</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button onclick="window.print()" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white font-bold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-print"></i> Cetak Bukti Kelulusan
+                    </button>
+                    <button onclick="backToLogin()" class="sm:w-1/3 border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold py-3 px-4 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full text-center py-4 text-xs text-slate-400 bg-slate-950/40 border-t border-white/5 backdrop-blur-sm">
+        &copy; 2026 Tim IT & Panitia SPMB SMA Negeri 1 Merapi Timur. All Rights Reserved.
+    </footer>
+
+    <script>
+        // Database Siswa Hasil Input Excel/Tabel
+        const databaseSPMB = [
+            {no: "SPMB001", nama: "NAIRA APRILLIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Prestasi Akademik", status: "Diterima"},
+            {no: "SPMB002", nama: "WIDIA AFRILIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB003", nama: "RIKA SYAWITRI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB004", nama: "TIYA KIRANA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB005", nama: "REVA ANJELIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB006", nama: "YELSI AULYA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Prestasi Akademik", status: "Diterima"},
+            {no: "SPMB007", nama: "MEYSA PUTRI ANDIRA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Prestasi Akademik", status: "Diterima"},
+            {no: "SPMB008", nama: "SATRIA NOVA ARIANTO", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Timur", jalur: "Prestasi Akademik", status: "Diterima"},
+            {no: "SPMB009", nama: "FEBI KARISMA ZAHARANI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB010", nama: "BETTEN ARMADA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Timur", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB011", nama: "ANDIKA APRILIANSYAH", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB012", nama: "NAYLA FITRI ANI", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB013", nama: "KARINDA TRI AISAH", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB014", nama: "MIKA ARIASTRI", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB015", nama: "NETIANA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB016", nama: "SHERLY ADELIA PUTRI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Timur", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB017", nama: "SEFTI OKTAVIA", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB018", nama: "FEBRIANSYAH", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB019", nama: "STEVEN FIKI MARINO", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB020", nama: "EMIRSYAH MAULANA SAID", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB021", nama: "RAFLI IRSYAD NUGRAHA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB022", nama: "ADLY IRGY HARUMI", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB023", nama: "MUHAMAD FAIQ PRAYUDA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB024", nama: "RIZKY HERDIANSYAH", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB025", nama: "BRAYN ARIA PRAYOGA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB026", nama: "ZADEWA DWI SAPUTRA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB027", nama: "MUHAMAD RAFA HARIANSYAH", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB028", nama: "DIGO LIBRA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB029", nama: "DENIA SEFTI ANGGRAENI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Prestasi Akademik", status: "Diterima"},
+            {no: "SPMB030", nama: "MUHAMAD APRIL", jk: "Laki-laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB031", nama: "ATIKA WAHYUNI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB032", nama: "SISCILIA VIRGINIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB033", nama: "NAISA ISNIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB034", nama: "PRAMITA RAHAYU", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB035", nama: "SENDI AULIA ANGGRAINI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB036", nama: "CHELCE AQILLA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB037", nama: "SHIVA ANINDITA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB038", nama: "AFSAN ALFAHREZI", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB039", nama: "DELFA OLLIFIA NAZWA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB040", nama: "GEA RIAZA PUTRI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB041", nama: "ENJELINA RENATA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB042", nama: "USPI AYU RABELLA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB043", nama: "MEIYSA PUTRI ANJANI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB044", nama: "LATIFA CHINDIE AURELIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB045", nama: "INTAN ASREVI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB046", nama: "DIRGA ADITIA PRATAMA", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB047", nama: "AYDO WIJAYA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB048", nama: "DAVID NAZWA", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB049", nama: "JONATHAN HAIDAR SYUJA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB050", nama: "AMELIA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB051", nama: "M. IKHSAN ZAKARIA", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB052", nama: "SINTHIA FEBRIANI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB053", nama: "FAHRI KURNIAWAN", jk: "Laki-laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB054", nama: "WAHLIYA PERI HARUM", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB055", nama: "ARVINO ZETA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB056", nama: "VINZA AULIA PUTRI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB057", nama: "RACHEL CHANTIKA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB058", nama: "MIZA SAFANA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB059", nama: "SHEREN AULIA", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB060", nama: "REXCON VANDORA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB061", nama: "HOLLEIS GANATA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB062", nama: "RAFAEL SABA AL-FAROUQ", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB063", nama: "DITRA ALVARIZI", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB064", nama: "IBRA PRAYOGA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB065", nama: "DIEGO PRASTIO", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB066", nama: "NATASYA NASARUAH PUTRI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB067", nama: "ADAM DZIKRILLAH", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB068", nama: "JELSIKA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB069", nama: "MUHAMMAD AGUNG", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB070", nama: "SHALSYA BIELLA ALIFA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB071", nama: "FADIL REZKI HARDIANSYAH", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB072", nama: "MUHAMMAD AR RAZY", jk: "Laki-Laki", asal: "SMP Negeri 3 Lahat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB073", nama: "NUKI RYNALDO", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB074", nama: "REVI JULIANI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB075", nama: "IZA PURNAMA SARI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB076", nama: "ANDIKA PRATAMA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB077", nama: "JESIKA AYU LESTARI", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB078", nama: "APRIL LIANDA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB079", nama: "AFIF ANDIRA PUTRA", jk: "Laki-Laki", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB080", nama: "SANDRI", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB081", nama: "KEPIN ALPINO", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB082", nama: "ARYA ALENTA RAMADHANI", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB083", nama: "RAYSA PUTRI NATASYA", jk: "Perempuan", asal: "MTs ASH-SHOMADIYAH", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB084", nama: "RAFFA ADIETIA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB085", nama: "WENDRIADI", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Afirmasi", status: "Diterima"},
+            {no: "SPMB086", nama: "RISKA ANGGITA NATALIA", jk: "Perempuan", asal: "SMP Negeri 3 Belimbing", jalur: "Mutasi", status: "Diterima"},
+            {no: "SPMB087", nama: "VIONA", jk: "Perempuan", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB088", nama: "TRY ANGGRAINI", jk: "Perempuan", asal: "SMP Nurul Madani", jalur: "Mutasi", status: "Diterima"},
+            {no: "SPMB089", nama: "MARSONI HANIFA", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"},
+            {no: "SPMB090", nama: "ADIL PADJRI", jk: "Laki-Laki", asal: "SMP Negeri 1 Merapi Barat", jalur: "Domisili", status: "Diterima"}
+        ];
+
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const inputNo = document.getElementById("noPendaftaran").value.trim().toUpperCase();
+            const inputNama = document.getElementById("namaSiswa").value.trim().toUpperCase();
+            const errorDiv = document.getElementById("errorMessage");
+            
+            // Proses Pencarian Data
+            const siswa = databaseSPMB.find(s => 
+                s.no === inputNo && s.nama.toUpperCase() === inputNama
+            );
+
+            if (siswa) {
+                errorDiv.classList.add("hidden");
+                showResult(siswa);
+            } else {
+                errorDiv.classList.remove("hidden");
+            }
+        }
+
+        function showResult(siswa) {
+            document.getElementById("loginSection").classList.add("hidden");
+            document.getElementById("resultSection").classList.remove("hidden");
+
+            // Mengisi data ke HTML
+            document.getElementById("resNo").innerText = siswa.no;
+            document.getElementById("resNama").innerText = siswa.nama;
+            document.getElementById("resJK").innerText = siswa.jk;
+            document.getElementById("resAsal").innerText = siswa.asal;
+            document.getElementById("resJalur").innerText = siswa.jalur;
+
+            // Logika Warna Map berdasarkan Jenis Kelamin
+            const mapText = document.getElementById("resMap");
+            if(siswa.jk.toLowerCase().includes("perempuan")) {
+                mapText.innerHTML = `<i class="fa-solid fa-folder text-red-500 mr-1"></i> Berwarna <span class="text-red-600 font-bold">MERAH</span>`;
+            } else {
+                mapText.innerHTML = `<i class="fa-solid fa-folder text-amber-500 mr-1"></i> Berwarna <span class="text-amber-600 font-bold">KUNING</span>`;
+            }
+        }
+
+        function backToLogin() {
+            document.getElementById("resultSection").classList.add("hidden");
+            document.getElementById("loginSection").classList.remove("hidden");
+            document.getElementById("spmbForm").reset();
+        }
+    </script>
+</body>
+</html>
